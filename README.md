@@ -51,6 +51,7 @@ Her guardrails live in `policy/guardrails.yaml` - what she can read, where she c
 - [docs/CONNECTING-TOOLS.md](docs/CONNECTING-TOOLS.md) - MCP servers and plain REST APIs
 - [docs/GUARDRAILS.md](docs/GUARDRAILS.md) - the policy model
 - [docs/VOICE-AND-TONE.md](docs/VOICE-AND-TONE.md) - how she talks, formats, and avoids AI slop
+- [design-system/README.md](design-system/README.md) - canonical Vera Design System (tokens, 14 content formats, starter templates, interactive studio, and `vera-ds` CLI)
 
 ## License
 

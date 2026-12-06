@@ -1,0 +1,240 @@
+{
+  "_generated": "AUTO-GENERATED from tokens/vera.tokens.json. Run `vera-ds export` to update.",
+  "version": "1.0.0",
+  "brand": {
+    "name": "Vera",
+    "tagline": "Real data, honest summaries, ready to forward.",
+    "markColors": {
+      "squircle": "#5B71E4",
+      "monogram": "#FFFFFF",
+      "aquaDot": "#AAF3EB",
+      "buddyTeal": "#279F95",
+      "statusGreen": "#22B950"
+    }
+  },
+  "palette": {
+    "canvas": "#FBFAF7",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#F2EFE9",
+    "ink": "#151821",
+    "inkSecondary": "#434B5B",
+    "inkSupporting": "#5B6476",
+    "accent": "#465BD1",
+    "accentMuted": "#EBEEFD",
+    "onAccent": "#FFFFFF",
+    "accentSecondary": "#0E7C73",
+    "accentSecondaryMuted": "#E1F4F2",
+    "border": "#E3E0D8",
+    "borderEmphasized": "#C6C2B8",
+    "status": {
+      "info": {
+        "strong": "#005EC4",
+        "onStrong": "#FFFFFF",
+        "muted": "#E3F0FF",
+        "onMuted": "#004494",
+        "text": "#0055B3",
+        "border": "#2E7DD6"
+      },
+      "success": {
+        "strong": "#147547",
+        "onStrong": "#FFFFFF",
+        "muted": "#DCF4E7",
+        "onMuted": "#0B5330",
+        "text": "#116A3F",
+        "border": "#248C59"
+      },
+      "warning": {
+        "strong": "#9A5B00",
+        "onStrong": "#FFFFFF",
+        "muted": "#FEF0C7",
+        "onMuted": "#6B3F00",
+        "text": "#8A5000",
+        "border": "#B46B00"
+      },
+      "error": {
+        "strong": "#C42B35",
+        "onStrong": "#FFFFFF",
+        "muted": "#FFE5E7",
+        "onMuted": "#8C151F",
+        "text": "#B3232D",
+        "border": "#D13B45"
+      }
+    },
+    "dataSeries": [
+      "#465BD1",
+      "#0E7C73",
+      "#0064D1",
+      "#C46210",
+      "#147547",
+      "#C42B35"
+    ],
+    "dataTotal": "#1C274C",
+    "dataNeutral": "#768193"
+  },
+  "typography": {
+    "officeFamilies": {
+      "docx": {
+        "display": "Calibri",
+        "body": "Calibri",
+        "mono": "Consolas"
+      },
+      "xlsx": {
+        "display": "Calibri",
+        "body": "Calibri",
+        "mono": "Consolas"
+      },
+      "pptx": {
+        "display": "Calibri",
+        "body": "Calibri",
+        "mono": "Consolas"
+      },
+      "pdf": {
+        "display": "Helvetica-Bold",
+        "body": "Helvetica",
+        "mono": "Courier"
+      }
+    },
+    "points": {
+      "display": {
+        "pt": 28,
+        "weight": 700,
+        "role": "Page or deck hero headline"
+      },
+      "h1": {
+        "pt": 22,
+        "weight": 700,
+        "role": "Primary document title or so-what thesis"
+      },
+      "h2": {
+        "pt": 15,
+        "weight": 700,
+        "role": "Numbered section heading (01, 02, 03)"
+      },
+      "h3": {
+        "pt": 12,
+        "weight": 600,
+        "role": "Subsection, panel, or table header"
+      },
+      "kpi": {
+        "pt": 24,
+        "weight": 700,
+        "role": "Headline KPI figure"
+      },
+      "body-lg": {
+        "pt": 11.5,
+        "weight": 400,
+        "role": "Editorial prose and executive summaries (60-72ch measure)"
+      },
+      "body": {
+        "pt": 10.5,
+        "weight": 400,
+        "role": "Default reading text, table rows, memos"
+      },
+      "body-sm": {
+        "pt": 9.5,
+        "weight": 400,
+        "role": "Dense table cells, inspector metadata, callout subtext"
+      },
+      "label": {
+        "pt": 8.5,
+        "weight": 600,
+        "role": "KPI eyebrow, table column label, provenance key"
+      },
+      "caption": {
+        "pt": 8.5,
+        "weight": 400,
+        "role": "Footnotes, source lines, validation receipts"
+      },
+      "code": {
+        "pt": 9,
+        "weight": 500,
+        "role": "SQL, CLI commands, API paths, tabular raw IDs"
+      }
+    }
+  },
+  "docxLayout": {
+    "pageWidthDxa": 12240,
+    "pageHeightDxa": 15840,
+    "marginDxa": 1440,
+    "contentWidthDxa": 9360
+  },
+  "xlsx": {
+    "inputText": "#0055B3",
+    "formulaText": "#151821",
+    "crossSheetLinkText": "#116A3F",
+    "externalLinkText": "#B3232D",
+    "userEntryFill": "#FEF0C7",
+    "headerFill": "#151821",
+    "headerText": "#FFFFFF",
+    "subtotalFill": "#F2EFE9",
+    "border": "#C6C2B8"
+  },
+  "excalidraw": {
+    "light": {
+      "canvas": "#FFFFFF",
+      "ink": "#151821",
+      "mutedInk": "#5B6476",
+      "primary": {
+        "fill": "#EBEEFD",
+        "stroke": "#465BD1"
+      },
+      "secondary": {
+        "fill": "#E1F4F2",
+        "stroke": "#0E7C73"
+      },
+      "info": {
+        "fill": "#E3F0FF",
+        "stroke": "#005EC4"
+      },
+      "success": {
+        "fill": "#DCF4E7",
+        "stroke": "#147547"
+      },
+      "warning": {
+        "fill": "#FEF0C7",
+        "stroke": "#9A5B00"
+      },
+      "error": {
+        "fill": "#FFE5E7",
+        "stroke": "#C42B35"
+      },
+      "neutral": {
+        "fill": "#F2EFE9",
+        "stroke": "#7B8494"
+      }
+    },
+    "dark": {
+      "canvas": "#161A22",
+      "ink": "#F1F3F7",
+      "mutedInk": "#B4BDCC",
+      "primary": {
+        "fill": "#232B4A",
+        "stroke": "#8D9FF7"
+      },
+      "secondary": {
+        "fill": "#173432",
+        "stroke": "#4AC7BC"
+      },
+      "info": {
+        "fill": "#162C47",
+        "stroke": "#6CB4FF"
+      },
+      "success": {
+        "fill": "#133324",
+        "stroke": "#4CD08E"
+      },
+      "warning": {
+        "fill": "#3A2B10",
+        "stroke": "#F2B84B"
+      },
+      "error": {
+        "fill": "#3E1B1F",
+        "stroke": "#F7838B"
+      },
+      "neutral": {
+        "fill": "#1F2532",
+        "stroke": "#768399"
+      }
+    }
+  }
+}

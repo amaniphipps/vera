@@ -36,7 +36,7 @@ Inline everything that the page needs to render. A report that references an ext
 
 ## Brand tokens from org.yaml
 
-Theme values come from the org slots in `org.example.yaml`, applied as CSS variables on `:root`. The template reads `--accent`, `--ink`, `--paper`, `--line`, and the semantic colors (`--good`, `--warn`, `--risk`). Org fonts go into `--font-display`, `--font-ui`, and `--font-mono`. Change org.yaml, not the template.
+Theme values come from the canonical Vera Design System (`design-system/tokens/vera.tokens.json` -> `design-system/dist/vera-tokens.css`) and the org slots in `org.example.yaml` (`design-system/tokens/org.example.yaml`), applied as semantic `--color-*` CSS variables on `:root` (with legacy `--accent`/`--ink`/`--paper`/`--line`/`--good`/`--warn`/`--risk` aliases preserved). Scaffold new reports with `node design-system/bin/vera-ds.mjs template report-sheet <out.html>` and validate with `node design-system/bin/vera-ds.mjs check <out.html>`.
 
 ## Templates and canonical examples
 

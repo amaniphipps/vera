@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="vera" data-theme="light" data-density="default" data-format="compare-brief">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win / loss diagnostic brief - Northwind Q4</title>
+<style>
+  :root {
+    color-scheme: light;
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --spacing-2: 0.5rem; --spacing-3: 0.75rem; --spacing-4: 1rem; --spacing-5: 1.25rem; --spacing-6: 1.5rem;
+    --radius-element: 0.5rem; --radius-container: 0.75rem; --radius-page: 1.125rem; --radius-full: 9999px;
+    --color-background-body: #FBFAF7;
+    --color-background-surface: #FFFFFF;
+    --color-background-muted: #F2EFE9;
+    --color-text-primary: #151821;
+    --color-text-secondary: #434B5B;
+    --color-text-supporting: #5B6476;
+    --color-accent-muted: #EBEEFD;
+    --color-on-accent-muted: #2B3C9E;
+    --color-success-muted: #DCF4E7;
+    --color-on-success-muted: #0B5330;
+    --color-border-success: #248C59;
+    --color-error-muted: #FFE5E7;
+    --color-on-error-muted: #8C151F;
+    --color-border-error: #D13B45;
+    --color-border: #E3E0D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-body); padding: var(--spacing-6) var(--spacing-4); line-height: 1.55; }
+  .v-wrap { max-width: 1080px; margin: 0 auto; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-page); overflow: hidden; }
+  .v-head { padding: var(--spacing-6); border-bottom: 1px solid var(--color-border); display: grid; gap: var(--spacing-3); }
+  .v-meta { font-size: 0.75rem; color: var(--color-text-supporting); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  h1 { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.22; letter-spacing: -0.02em; }
+  .v-parity { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-5); padding: var(--spacing-6); }
+  .v-col { border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: var(--spacing-5); display: grid; gap: var(--spacing-4); align-content: start; }
+  .v-col.won { border-color: var(--color-border-success); }
+  .v-col.lost { border-color: var(--color-border-error); }
+  .v-pill { display: inline-flex; width: fit-content; padding: 0.2rem 0.65rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; }
+  .v-pill.won { background: var(--color-success-muted); color: var(--color-on-success-muted); }
+  .v-pill.lost { background: var(--color-error-muted); color: var(--color-on-error-muted); }
+  .v-stat-row { display: flex; justify-content: space-between; padding: var(--spacing-2) 0; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .v-quote { background: var(--color-background-muted); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); font-size: 0.875rem; color: var(--color-text-secondary); }
+  .v-quote cite { display: block; margin-top: var(--spacing-2); font-style: normal; font-size: 0.75rem; color: var(--color-text-supporting); }
+  .v-math { margin: 0 var(--spacing-6) var(--spacing-6); padding: var(--spacing-4) var(--spacing-5); border-radius: var(--radius-container); background: var(--color-accent-muted); color: var(--color-on-accent-muted); font-size: 0.9375rem; }
+  @media (max-width: 760px) { .v-parity { grid-template-columns: 1fr; } }
+  @media print { body { background: #FFFFFF !important; padding: 0; } .v-wrap { border: none; } }
+</style>
+</head>
+<body>
+<article class="v-wrap">
+  <header class="v-head">
+    <div class="v-meta">Win / loss comparison · Q4 closed cohort (n=40) · Source: CRM + Call transcripts</div>
+    <h1>Deals with technical validation before day 21 win 3.8x more often than late-validated deals.</h1>
+  </header>
+  <section class="v-parity">
+    <div class="v-col won">
+      <span class="v-pill won">Closed won (n=18 · $630K ARR)</span>
+      <div class="v-stat-row"><span>Median cycle time</span><strong>34 days</strong></div>
+      <div class="v-stat-row"><span>Tech validation by day 21</span><strong>78% (14/18)</strong></div>
+      <div class="v-stat-row"><span>Multi-threaded (>= 3 contacts)</span><strong>83% (15/18)</strong></div>
+      <blockquote class="v-quote">"Your sandbox matched our schema in two days, so IT signed off before procurement even opened."<cite>VP Operations · Mid-market Logistics · Won Nov 14</cite></blockquote>
+    </div>
+    <div class="v-col lost">
+      <span class="v-pill lost">Closed lost (n=22 · $710K ARR)</span>
+      <div class="v-stat-row"><span>Median cycle time</span><strong>67 days</strong></div>
+      <div class="v-stat-row"><span>Tech validation by day 21</span><strong>18% (4/22)</strong></div>
+      <div class="v-stat-row"><span>Multi-threaded (>= 3 contacts)</span><strong>27% (6/22)</strong></div>
+      <blockquote class="v-quote">"Security questions surfaced six weeks in and we missed the Q4 budget cutoff."<cite>Director of IT · Regional Healthcare · Lost Nov 29</cite></blockquote>
+    </div>
+  </section>
+  <div class="v-math">
+    <strong>Directional revenue math [DIRECTIONAL - n=40]:</strong> Requiring technical validation + security pack by Stage 3 entry would have recovered 3 to 5 slipped deals (~$120K to $180K quarterly ARR). Confirm over next 60 days via Stage 3-to-4 conversion rate.
+  </div>
+</article>
+</body>
+</html>

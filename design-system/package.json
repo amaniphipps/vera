@@ -1,0 +1,22 @@
+{
+  "name": "@vera/design-system",
+  "version": "1.0.0",
+  "description": "Vera Design System - one canonical, agent-ready system for voice, tokens, documents, and multi-format content creation, modeled on meta/astryx.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "vera-ds": "./bin/vera-ds.mjs"
+  },
+  "scripts": {
+    "vera-ds": "node ./bin/vera-ds.mjs",
+    "export": "node ./bin/vera-ds.mjs export",
+    "check:tokens": "node ./bin/vera-ds.mjs check --tokens",
+    "check:drift": "node ./bin/vera-ds.mjs check --drift",
+    "check:templates": "node ./bin/vera-ds.mjs check --templates",
+    "check:all": "node ./bin/vera-ds.mjs check --tokens && node ./bin/vera-ds.mjs check --drift && node ./bin/vera-ds.mjs check --templates",
+    "test": "node --test tests/vera-ds.test.mjs"
+  }
+}

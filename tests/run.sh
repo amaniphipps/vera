@@ -15,4 +15,9 @@ for t in "$REPO_ROOT"/tests/onboarding/test_*.py; do
   echo "== $(basename "$t") =="
   "$VENV/bin/python" "$t" || FAIL=1
 done
+if command -v node >/dev/null && [ -d "$REPO_ROOT/design-system" ]; then
+  echo "== vera-design-system =="
+  node "$REPO_ROOT/design-system/bin/vera-ds.mjs" check --tokens --drift --templates || FAIL=1
+  node --test "$REPO_ROOT/design-system/tests/vera-ds.test.mjs" || FAIL=1
+fi
 exit "$FAIL"

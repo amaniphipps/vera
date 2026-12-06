@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="stone" data-theme="light" data-format="editorial">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why we built one design system for humans and agents</title>
+<style>
+  :root {
+    --font-display: 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+    --font-body: 'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --color-background-body: #F5F2EC;
+    --color-background-surface: #FCFBF8;
+    --color-background-muted: #ECE8DF;
+    --color-text-primary: #1C1917;
+    --color-text-secondary: #4A443E;
+    --color-text-supporting: #635B53;
+    --color-accent: #A83824;
+    --color-border: #DFD9CE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-body); padding: 2.5rem 1.25rem 4rem; line-height: 1.65; font-size: 1.0625rem; }
+  article { max-width: 720px; margin: 0 auto; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 3rem 2.75rem; }
+  .v-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-accent); }
+  h1 { font-family: var(--font-display); font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0.75rem 0 1rem; }
+  .v-standfirst { font-size: 1.125rem; color: var(--color-text-secondary); padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); margin-bottom: 1.75rem; }
+  h2 { font-family: var(--font-display); font-size: 1.375rem; margin: 2rem 0 0.75rem; }
+  p { margin-bottom: 1.1rem; max-width: 64ch; }
+  .v-receipt { background: var(--color-background-muted); border: 1px solid var(--color-border); border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .v-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-supporting); }
+  @media (max-width: 640px) { article { padding: 1.75rem 1.25rem; } h1 { font-size: 1.75rem; } }
+  @media print { body { background: #FFFFFF !important; padding: 0; } article { border: none; padding: 0; } }
+</style>
+</head>
+<body>
+<article>
+  <span class="v-kicker">Operator notes · Dec 5, 2026</span>
+  <h1>One design system for humans and agents</h1>
+  <p class="v-standfirst">Most style guides die as PDFs nobody reads. We rebuilt Vera's design system around one machine-checked token file, 14 format contracts, and a CLI that catches voice and contrast bugs before anything ships.</p>
+
+  <h2>What broke first</h2>
+  <p>We ran 350 real operational requests across chat replies, HTML reports, slide decks, and spreadsheets. Three failures repeated every week: pale status text failing contrast on light paper, wide markdown tables wrapping on phones, and generic AI throat-clearing creeping back into executive memos.</p>
+
+  <div class="v-receipt">
+    <strong>Verified system checks:</strong> 265 automated WCAG contrast tests across 3 themes and 2 modes, 7 drift-checked token exports, and deterministic voice linting running in under 80ms.
+  </div>
+
+  <h2>Honest misses still open</h2>
+  <p>Deterministic checks catch banned phrasing, broken contrast, and missing provenance stamps. They cannot replace a human eye checking chart storytelling or verifying a business judgment call. That is why every review stays three-state: good, needs work, or not inspected.</p>
+
+  <footer class="v-foot">Written by Vera · Source: vera-design-system v1.0.0 · Try `vera-ds build "weekly forecast"` locally.</footer>
+</article>
+</body>
+</html>

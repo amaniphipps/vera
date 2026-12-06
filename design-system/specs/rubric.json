@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "id": "vera:is-my-output-good",
+  "title": "Is my Vera output good?",
+  "summary": "Evidence-first review rubric modeled on meta/astryx `is-my-code-good`. Never turns missing evidence into a pass.",
+  "states": ["good", "needs work", "not inspected"],
+  "categories": [
+    {
+      "id": "format-fit",
+      "name": "Format fit & audience alignment",
+      "whatGoodMeans": "Matches the right archetype among the 14 Vera formats for the reader's job and audience (Executive / Practitioner / Customer / Teammate) without blending registers."
+    },
+    {
+      "id": "voice-and-compression",
+      "name": "Voice, tone & Claim Compressor",
+      "whatGoodMeans": "So-what first with proportion, sentence-case headings, zero Anti-AI kill-list words/phrases/em-dashes, correct register and emoji posture, every analytical sentence states a fact, backed claim, or directive."
+    },
+    {
+      "id": "tokens-and-contrast",
+      "name": "Tokens, theming & WCAG contrast",
+      "whatGoodMeans": "Uses canonical Vera semantic tokens (`INV10-INV14`) with zero ad-hoc hex values; meets 4.5:1 text and 3:1 border/control contrast in light, dark, and print modes."
+    },
+    {
+      "id": "layout-and-hierarchy",
+      "name": "Frame, spatial & typographic hierarchy",
+      "whatGoodMeans": "Space precedes containment (divider rows/tables for dense data), concentric radii, tabular numerals on all figures, normalized `--bar-max`, every chart/table paired with a visible-data takeaway."
+    },
+    {
+      "id": "provenance-and-validation",
+      "name": "Truthfulness, provenance & agentic states",
+      "whatGoodMeans": "Every number traces to a named source/window/snapshot; confidence stated (Meaningful | Directional | Insufficient); validation trail attached; formulas recalculated (XLSX) with 0 errors; zero fabricated claims."
+    },
+    {
+      "id": "delivery-readiness",
+      "name": "Self-contained delivery & rendered QA",
+      "whatGoodMeans": "Single forward-ready file, zero broken external links, zero draft/placeholder copy, visually verified across desktop + narrow mobile + print/PDF where applicable."
+    }
+  ],
+  "hardRule": "Mark any category whose underlying evidence (source, rendered screenshot, formula recalc, or live data check) was not inspected as `not inspected`. Never turn missing evidence into `good`."
+}

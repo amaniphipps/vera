@@ -1,0 +1,662 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Canonical semantic token vocabulary for Vera across HTML, DOCX, PDF, XLSX, PPTX, Email, and Excalidraw. Modeled on meta/astryx INV1-INV14.",
+  "color": {
+    "background-body": {
+      "$type": "color",
+      "$value": "#FBFAF7",
+      "$extensions": {
+        "vera.dark": "#0F1218"
+      }
+    },
+    "background-surface": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#161A22"
+      }
+    },
+    "background-card": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#1B202A"
+      }
+    },
+    "background-popover": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#222836"
+      }
+    },
+    "background-muted": {
+      "$type": "color",
+      "$value": "#F2EFE9",
+      "$extensions": {
+        "vera.dark": "#1F2532"
+      }
+    },
+    "background-inverted": {
+      "$type": "color",
+      "$value": "#151821",
+      "$extensions": {
+        "vera.dark": "#F7F6F2"
+      }
+    },
+    "text-primary": {
+      "$type": "color",
+      "$value": "#151821",
+      "$extensions": {
+        "vera.dark": "#F1F3F7"
+      }
+    },
+    "text-secondary": {
+      "$type": "color",
+      "$value": "#434B5B",
+      "$extensions": {
+        "vera.dark": "#B4BDCC"
+      }
+    },
+    "text-supporting": {
+      "$type": "color",
+      "$value": "#5B6476",
+      "$extensions": {
+        "vera.dark": "#8F9AA9"
+      }
+    },
+    "text-disabled": {
+      "$type": "color",
+      "$value": "#8A93A4",
+      "$extensions": {
+        "vera.dark": "#5F6A7B"
+      }
+    },
+    "text-accent": {
+      "$type": "color",
+      "$value": "#3C50C2",
+      "$extensions": {
+        "vera.dark": "#9AAAF8"
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#0B0E17"
+      }
+    },
+    "on-inverted": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#151821"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#465BD1",
+      "$extensions": {
+        "vera.dark": "#8D9FF7"
+      }
+    },
+    "accent-hover": {
+      "$type": "color",
+      "$value": "#3A4EBF",
+      "$extensions": {
+        "vera.dark": "#A3B2FA"
+      }
+    },
+    "accent-muted": {
+      "$type": "color",
+      "$value": "#EBEEFD",
+      "$extensions": {
+        "vera.dark": "#232B4A"
+      }
+    },
+    "on-accent-muted": {
+      "$type": "color",
+      "$value": "#2B3C9E",
+      "$extensions": {
+        "vera.dark": "#C8D2FC"
+      }
+    },
+    "accent-secondary": {
+      "$type": "color",
+      "$value": "#0E7C73",
+      "$extensions": {
+        "vera.dark": "#4AC7BC"
+      }
+    },
+    "accent-secondary-muted": {
+      "$type": "color",
+      "$value": "#E1F4F2",
+      "$extensions": {
+        "vera.dark": "#173432"
+      }
+    },
+    "on-accent-secondary-muted": {
+      "$type": "color",
+      "$value": "#08544E",
+      "$extensions": {
+        "vera.dark": "#9EECE4"
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "#005EC4",
+      "$extensions": {
+        "vera.dark": "#6CB4FF"
+      }
+    },
+    "on-info": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#07192E"
+      }
+    },
+    "info-muted": {
+      "$type": "color",
+      "$value": "#E3F0FF",
+      "$extensions": {
+        "vera.dark": "#162C47"
+      }
+    },
+    "on-info-muted": {
+      "$type": "color",
+      "$value": "#004494",
+      "$extensions": {
+        "vera.dark": "#B8DAFF"
+      }
+    },
+    "text-info": {
+      "$type": "color",
+      "$value": "#0055B3",
+      "$extensions": {
+        "vera.dark": "#7DC0FF"
+      }
+    },
+    "icon-info": {
+      "$type": "color",
+      "$value": "#0064D1",
+      "$extensions": {
+        "vera.dark": "#6CB4FF"
+      }
+    },
+    "border-info": {
+      "$type": "color",
+      "$value": "#2E7DD6",
+      "$extensions": {
+        "vera.dark": "#4B97E8"
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#147547",
+      "$extensions": {
+        "vera.dark": "#4CD08E"
+      }
+    },
+    "on-success": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#072114"
+      }
+    },
+    "success-muted": {
+      "$type": "color",
+      "$value": "#DCF4E7",
+      "$extensions": {
+        "vera.dark": "#133324"
+      }
+    },
+    "on-success-muted": {
+      "$type": "color",
+      "$value": "#0B5330",
+      "$extensions": {
+        "vera.dark": "#A9EBC8"
+      }
+    },
+    "text-success": {
+      "$type": "color",
+      "$value": "#116A3F",
+      "$extensions": {
+        "vera.dark": "#5BD899"
+      }
+    },
+    "icon-success": {
+      "$type": "color",
+      "$value": "#147D4B",
+      "$extensions": {
+        "vera.dark": "#4CD08E"
+      }
+    },
+    "border-success": {
+      "$type": "color",
+      "$value": "#248C59",
+      "$extensions": {
+        "vera.dark": "#33A86E"
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "#9A5B00",
+      "$extensions": {
+        "vera.dark": "#F2B84B"
+      }
+    },
+    "on-warning": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#241600"
+      }
+    },
+    "warning-muted": {
+      "$type": "color",
+      "$value": "#FEF0C7",
+      "$extensions": {
+        "vera.dark": "#3A2B10"
+      }
+    },
+    "on-warning-muted": {
+      "$type": "color",
+      "$value": "#6B3F00",
+      "$extensions": {
+        "vera.dark": "#FDE09E"
+      }
+    },
+    "text-warning": {
+      "$type": "color",
+      "$value": "#8A5000",
+      "$extensions": {
+        "vera.dark": "#F5C25C"
+      }
+    },
+    "icon-warning": {
+      "$type": "color",
+      "$value": "#9E5C00",
+      "$extensions": {
+        "vera.dark": "#F2B84B"
+      }
+    },
+    "border-warning": {
+      "$type": "color",
+      "$value": "#B46B00",
+      "$extensions": {
+        "vera.dark": "#CF952B"
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "#C42B35",
+      "$extensions": {
+        "vera.dark": "#F7838B"
+      }
+    },
+    "on-error": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$extensions": {
+        "vera.dark": "#2B080B"
+      }
+    },
+    "error-muted": {
+      "$type": "color",
+      "$value": "#FFE5E7",
+      "$extensions": {
+        "vera.dark": "#3E1B1F"
+      }
+    },
+    "on-error-muted": {
+      "$type": "color",
+      "$value": "#8C151F",
+      "$extensions": {
+        "vera.dark": "#FFC7CB"
+      }
+    },
+    "text-error": {
+      "$type": "color",
+      "$value": "#B3232D",
+      "$extensions": {
+        "vera.dark": "#FA9198"
+      }
+    },
+    "icon-error": {
+      "$type": "color",
+      "$value": "#C42B35",
+      "$extensions": {
+        "vera.dark": "#F7838B"
+      }
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "#D13B45",
+      "$extensions": {
+        "vera.dark": "#D95D66"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#E3E0D8",
+      "$extensions": {
+        "vera.dark": "#2B3240"
+      }
+    },
+    "border-subtle": {
+      "$type": "color",
+      "$value": "#ECEAE4",
+      "$extensions": {
+        "vera.dark": "#222834"
+      }
+    },
+    "border-emphasized": {
+      "$type": "color",
+      "$value": "#C6C2B8",
+      "$extensions": {
+        "vera.dark": "#444E61"
+      }
+    },
+    "border-control": {
+      "$type": "color",
+      "$value": "#7B8494",
+      "$extensions": {
+        "vera.dark": "#768399"
+      }
+    },
+    "track": {
+      "$type": "color",
+      "$value": "#E6E3DC",
+      "$extensions": {
+        "vera.dark": "#29303E"
+      }
+    },
+    "overlay-hover": {
+      "$type": "color",
+      "$value": "rgba(21, 24, 33, 0.04)",
+      "$extensions": {
+        "vera.dark": "rgba(255, 255, 255, 0.05)"
+      }
+    },
+    "overlay-pressed": {
+      "$type": "color",
+      "$value": "rgba(21, 24, 33, 0.08)",
+      "$extensions": {
+        "vera.dark": "rgba(255, 255, 255, 0.10)"
+      }
+    },
+    "data-1": {
+      "$type": "color",
+      "$value": "#465BD1",
+      "$extensions": {
+        "vera.dark": "#8D9FF7"
+      }
+    },
+    "data-2": {
+      "$type": "color",
+      "$value": "#0E7C73",
+      "$extensions": {
+        "vera.dark": "#4AC7BC"
+      }
+    },
+    "data-3": {
+      "$type": "color",
+      "$value": "#0064D1",
+      "$extensions": {
+        "vera.dark": "#6CB4FF"
+      }
+    },
+    "data-4": {
+      "$type": "color",
+      "$value": "#C46210",
+      "$extensions": {
+        "vera.dark": "#F09A4A"
+      }
+    },
+    "data-5": {
+      "$type": "color",
+      "$value": "#147547",
+      "$extensions": {
+        "vera.dark": "#4CD08E"
+      }
+    },
+    "data-6": {
+      "$type": "color",
+      "$value": "#C42B35",
+      "$extensions": {
+        "vera.dark": "#F7838B"
+      }
+    },
+    "data-neutral": {
+      "$type": "color",
+      "$value": "#768193",
+      "$extensions": {
+        "vera.dark": "#8C98AB"
+      }
+    },
+    "data-total": {
+      "$type": "color",
+      "$value": "#1C274C",
+      "$extensions": {
+        "vera.dark": "#D5DCF8"
+      }
+    },
+    "data-seq-1": {
+      "$type": "color",
+      "$value": "#E8ECFD",
+      "$extensions": {
+        "vera.dark": "#1D2440"
+      }
+    },
+    "data-seq-2": {
+      "$type": "color",
+      "$value": "#C3CEFA",
+      "$extensions": {
+        "vera.dark": "#2A3666"
+      }
+    },
+    "data-seq-3": {
+      "$type": "color",
+      "$value": "#8C9FF2",
+      "$extensions": {
+        "vera.dark": "#4356A3"
+      }
+    },
+    "data-seq-4": {
+      "$type": "color",
+      "$value": "#566DE0",
+      "$extensions": {
+        "vera.dark": "#6E83E3"
+      }
+    },
+    "data-seq-5": {
+      "$type": "color",
+      "$value": "#3447A6",
+      "$extensions": {
+        "vera.dark": "#A5B4FA"
+      }
+    }
+  },
+  "spacing": {
+    "1": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "1.25rem"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "2.5rem"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "3rem"
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "inner": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "element": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "page": {
+      "$type": "dimension",
+      "$value": "1.125rem"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  },
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "2.25rem",
+        "fontWeight": 700,
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.025em"
+      }
+    },
+    "h1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "1.75rem",
+        "fontWeight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "1.25rem",
+        "fontWeight": 700,
+        "lineHeight": 1.28,
+        "letterSpacing": "-0.015em"
+      }
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "1rem",
+        "fontWeight": 600,
+        "lineHeight": 1.35,
+        "letterSpacing": "-0.01em"
+      }
+    },
+    "kpi": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "1.875rem",
+        "fontWeight": 700,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.025em"
+      }
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "1.0625rem",
+        "fontWeight": 400,
+        "lineHeight": 1.62,
+        "letterSpacing": "0em"
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "0.9375rem",
+        "fontWeight": 400,
+        "lineHeight": 1.55,
+        "letterSpacing": "0em"
+      }
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "0.8125rem",
+        "fontWeight": 400,
+        "lineHeight": 1.48,
+        "letterSpacing": "0em"
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "0.75rem",
+        "fontWeight": 600,
+        "lineHeight": 1.35,
+        "letterSpacing": "0.04em"
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "fontSize": "0.75rem",
+        "fontWeight": 400,
+        "lineHeight": 1.45,
+        "letterSpacing": "0em"
+      }
+    },
+    "code": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+        "fontSize": "0.8125rem",
+        "fontWeight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": "0em"
+      }
+    }
+  }
+}

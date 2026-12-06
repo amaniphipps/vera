@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="vera" data-theme="light" data-format="enablement">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated renewal briefs - Enablement one-pager</title>
+<style>
+  :root {
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --color-background-body: #FBFAF7;
+    --color-background-surface: #FFFFFF;
+    --color-background-muted: #F2EFE9;
+    --color-text-primary: #151821;
+    --color-text-secondary: #434B5B;
+    --color-text-supporting: #5B6476;
+    --color-accent: #465BD1;
+    --color-accent-muted: #EBEEFD;
+    --color-on-accent-muted: #2B3C9E;
+    --color-warning-muted: #FEF0C7;
+    --color-on-warning-muted: #6B3F00;
+    --color-border: #E3E0D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-body); padding: 1.5rem 1rem; line-height: 1.55; }
+  .v-page { max-width: 960px; margin: 0 auto; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: 18px; overflow: hidden; }
+  .v-head { padding: 1.75rem 2rem; border-bottom: 1px solid var(--color-border); display: grid; gap: 0.75rem; }
+  .v-badge { display: inline-flex; width: fit-content; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background: var(--color-accent-muted); color: var(--color-on-accent-muted); }
+  h1 { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.2; }
+  .v-content { padding: 1.75rem 2rem; display: grid; gap: 1.75rem; }
+  h2 { font-family: var(--font-display); font-size: 1.125rem; margin-bottom: 0.75rem; }
+  .v-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  th { background: var(--color-background-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-supporting); }
+  tr:last-child td { border-bottom: none; }
+  .v-copy-box { background: var(--color-background-muted); border: 1px solid var(--color-border); border-radius: 10px; padding: 1rem 1.25rem; font-size: 0.9375rem; }
+  .v-open { background: var(--color-warning-muted); color: var(--color-on-warning-muted); border-radius: 10px; padding: 1rem 1.25rem; font-size: 0.875rem; }
+  @media print { body { background: #FFFFFF !important; padding: 0; } .v-page { border: none; } }
+</style>
+</head>
+<body>
+<article class="v-page">
+  <header class="v-head">
+    <span class="v-badge">Audience: Customer Success Practitioners · Enablement one-pager</span>
+    <h1>Automated renewal briefs cut QBR prep from 90 minutes to 8 minutes per account.</h1>
+    <p style="color: var(--color-text-secondary);">What changes for your team: every account renewing within 120 days receives a verified usage, ticket, and seat-expansion packet automatically every Monday morning.</p>
+  </header>
+  <main class="v-content">
+    <section>
+      <h2>Pain, goal, and business outcome</h2>
+      <div class="v-table-wrap">
+        <table>
+          <thead><tr><th>Persona</th><th>Current pain</th><th>Target outcome (value prop)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CSM</strong></td><td>Pulling CRM, billing, and support tabs manually before every renewal call.</td><td>Walk into QBRs in under 10 minutes with verified usage risks and expansion counts ready.</td></tr>
+            <tr><td><strong>CS Director</strong></td><td>Late surprises inside 30 days of renewal when usage has been falling for months.</td><td>Spot silent adoption drops 90 days earlier so rescue plays run while budget is still open.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Copy-paste customer talk track</h2>
+      <div class="v-copy-box">
+        "Before we look at renewal terms, here is your team's real 90-day usage snapshot. Six departments crossed 100% seat utilization, while two regional offices are under 25% - let's spend ten minutes unlocking those two teams first."
+      </div>
+    </section>
+    <section>
+      <h2>Open questions (unverified claims flagged)</h2>
+      <div class="v-open">
+        <strong>Confirm before external sharing:</strong> Exact SLA for custom ERP connectors on Enterprise plans is not published yet. Confirm with Product Engineering before quoting a timeline to customers.
+      </div>
+    </section>
+  </main>
+</article>
+</body>
+</html>

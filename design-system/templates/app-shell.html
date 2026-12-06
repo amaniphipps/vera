@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="vera" data-theme="light" data-density="default" data-format="app-shell">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renewal watchlist console - Northwind RevOps</title>
+<style>
+  :root, html[data-preset="vera"][data-theme="light"] {
+    color-scheme: light;
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --density-scale: 1;
+    --spacing-2: calc(0.5rem * var(--density-scale));
+    --spacing-3: calc(0.75rem * var(--density-scale));
+    --spacing-4: calc(1rem * var(--density-scale));
+    --spacing-5: calc(1.25rem * var(--density-scale));
+    --spacing-6: calc(1.5rem * var(--density-scale));
+    --radius-element: 0.5rem;
+    --radius-container: 0.75rem;
+    --radius-full: 9999px;
+    --color-background-body: #FBFAF7;
+    --color-background-surface: #FFFFFF;
+    --color-background-muted: #F2EFE9;
+    --color-text-primary: #151821;
+    --color-text-secondary: #434B5B;
+    --color-text-supporting: #5B6476;
+    --color-accent: #465BD1;
+    --color-on-accent: #FFFFFF;
+    --color-accent-muted: #EBEEFD;
+    --color-on-accent-muted: #2B3C9E;
+    --color-success-muted: #DCF4E7;
+    --color-on-success-muted: #0B5330;
+    --color-warning-muted: #FEF0C7;
+    --color-on-warning-muted: #6B3F00;
+    --color-error-muted: #FFE5E7;
+    --color-on-error-muted: #8C151F;
+    --color-border: #E3E0D8;
+    --color-border-subtle: #ECEAE4;
+    --color-border-control: #7B8494;
+    --color-overlay-hover: rgba(21, 24, 33, 0.04);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background-body: #0F1218;
+    --color-background-surface: #161A22;
+    --color-background-muted: #1F2532;
+    --color-text-primary: #F1F3F7;
+    --color-text-secondary: #B4BDCC;
+    --color-text-supporting: #8F9AA9;
+    --color-accent: #8D9FF7;
+    --color-on-accent: #0B0E17;
+    --color-accent-muted: #232B4A;
+    --color-on-accent-muted: #C8D2FC;
+    --color-success-muted: #133324;
+    --color-on-success-muted: #A9EBC8;
+    --color-warning-muted: #3A2B10;
+    --color-on-warning-muted: #FDE09E;
+    --color-error-muted: #3E1B1F;
+    --color-on-error-muted: #FFC7CB;
+    --color-border: #2B3240;
+    --color-border-subtle: #222834;
+    --color-border-control: #768399;
+    --color-overlay-hover: rgba(255, 255, 255, 0.05);
+  }
+  html[data-density="compact"] { --density-scale: 0.85; }
+  html[data-density="roomy"] { --density-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.5; }
+  .v-shell { display: grid; grid-template-columns: 230px 1fr 320px; min-height: 100vh; }
+  .v-nav { background: var(--color-background-surface); border-right: 1px solid var(--color-border); padding: var(--spacing-5); display: flex; flex-direction: column; gap: var(--spacing-4); }
+  .v-brand { font-family: var(--font-display); font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: var(--spacing-2); }
+  .v-nav-btn { text-align: left; border: none; background: transparent; color: var(--color-text-secondary); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-element); font-weight: 500; cursor: pointer; font-family: inherit; }
+  .v-nav-btn.active { background: var(--color-accent-muted); color: var(--color-on-accent-muted); font-weight: 600; }
+  .v-main { display: flex; flex-direction: column; min-width: 0; }
+  .v-topbar { position: sticky; top: 0; background: var(--color-background-surface); border-bottom: 1px solid var(--color-border); padding: var(--spacing-3) var(--spacing-5); display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-3); flex-wrap: wrap; }
+  .v-controls { display: flex; gap: var(--spacing-2); align-items: center; flex-wrap: wrap; }
+  select, button.v-ctrl { border: 1px solid var(--color-border-control); background: var(--color-background-surface); color: var(--color-text-primary); border-radius: var(--radius-element); padding: 0.35rem 0.65rem; font-size: 0.8125rem; font-family: inherit; cursor: pointer; }
+  .v-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-background-surface); border-bottom: 1px solid var(--color-border); }
+  .v-kpi { padding: var(--spacing-4) var(--spacing-5); border-right: 1px solid var(--color-border-subtle); }
+  .v-kpi:last-child { border-right: none; }
+  .v-kpi-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-supporting); }
+  .v-kpi-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .v-table-wrap { overflow-x: auto; padding: var(--spacing-5); }
+  table { width: 100%; border-collapse: collapse; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); overflow: hidden; font-size: 0.875rem; }
+  th { text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-supporting); padding: var(--spacing-3) var(--spacing-4); background: var(--color-background-muted); border-bottom: 1px solid var(--color-border); }
+  td { padding: var(--spacing-3) var(--spacing-4); border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
+  tbody tr:hover, tbody tr.selected { background: var(--color-overlay-hover); }
+  tbody tr.selected td:first-child { font-weight: 700; color: var(--color-accent); }
+  .v-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .v-pill { display: inline-flex; padding: 0.15rem 0.55rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; }
+  .p-risk { background: var(--color-error-muted); color: var(--color-on-error-muted); }
+  .p-watch { background: var(--color-warning-muted); color: var(--color-on-warning-muted); }
+  .p-good { background: var(--color-success-muted); color: var(--color-on-success-muted); }
+  .v-inspector { background: var(--color-background-surface); border-left: 1px solid var(--color-border); padding: var(--spacing-5); display: flex; flex-direction: column; gap: var(--spacing-4); }
+  .v-ins-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+  .v-ins-row { display: flex; justify-content: space-between; padding: var(--spacing-2) 0; border-bottom: 1px solid var(--color-border-subtle); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .v-ins-note { background: var(--color-background-muted); padding: var(--spacing-3); border-radius: var(--radius-element); font-size: 0.8125rem; color: var(--color-text-secondary); }
+  @media (max-width: 1020px) { .v-shell { grid-template-columns: 1fr; } .v-nav, .v-inspector { border: none; border-bottom: 1px solid var(--color-border); } }
+  @media print { .v-nav, .v-controls { display: none !important; } .v-shell { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="v-shell">
+  <aside class="v-nav" aria-label="Console navigation">
+    <div class="v-brand">Northwind · Renewals</div>
+    <button class="v-nav-btn active" onclick="filterStatus('all', this)">All accounts (4)</button>
+    <button class="v-nav-btn" onclick="filterStatus('risk', this)">At risk (2)</button>
+    <button class="v-nav-btn" onclick="filterStatus('watch', this)">Watch (1)</button>
+    <button class="v-nav-btn" onclick="filterStatus('good', this)">Healthy (1)</button>
+  </aside>
+
+  <main class="v-main">
+    <header class="v-topbar">
+      <strong>120-day renewal watchlist · $615K ARR</strong>
+      <div class="v-controls">
+        <select aria-label="Density" onchange="document.documentElement.dataset.density = this.value">
+          <option value="compact">Compact</option>
+          <option value="default" selected>Default</option>
+          <option value="roomy">Roomy</option>
+        </select>
+        <button class="v-ctrl" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Light / Dark</button>
+      </div>
+    </header>
+    <section class="v-kpis">
+      <div class="v-kpi"><div class="v-kpi-label">Renewing 120d</div><div class="v-kpi-val">$615K</div></div>
+      <div class="v-kpi"><div class="v-kpi-label">At risk ARR</div><div class="v-kpi-val">$290K</div></div>
+      <div class="v-kpi"><div class="v-kpi-label">Avg active seats</div><div class="v-kpi-val">62%</div></div>
+    </section>
+    <div class="v-table-wrap">
+      <table>
+        <thead><tr><th>Account</th><th class="v-num">ARR</th><th class="v-num">Usage</th><th>Renewal</th><th>Health</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <aside class="v-inspector" aria-label="Account inspector">
+    <div class="v-kpi-label">Account inspector</div>
+    <div class="v-ins-title" id="ins-name">Select an account</div>
+    <div id="ins-fields"></div>
+    <div class="v-ins-note" id="ins-play">Click any row to inspect health metrics and the recommended CS play.</div>
+  </aside>
+</div>
+<script>
+const ACCOUNTS = [
+  { name: 'Alder Bio', arr: '$185,000', usage: '19%', renewal: '2027-01-15', status: 'risk', label: 'At risk', owner: 'S. Lin', play: 'Active usage fell 42% in 60 days after sponsor left. Book executive reset this week.' },
+  { name: 'Kestrel Retail', arr: '$105,000', usage: '34%', renewal: '2027-02-01', status: 'risk', label: 'At risk', owner: 'J. Morales', play: 'Two unresolved billing tickets blocking procurement review. Clear tickets by Friday.' },
+  { name: 'Redwood Cloud', arr: '$140,000', usage: '71%', renewal: '2027-02-28', status: 'watch', label: 'Watch', owner: 'S. Lin', play: 'Usage steady; finance requested flat multi-year pricing. Prepare 2-year renewal cap.' },
+  { name: 'Summit Energy', arr: '$185,000', usage: '91%', renewal: '2027-03-19', status: 'good', label: 'Healthy', owner: 'A. Brooks', play: 'Expansion candidate: 140 seats active on 120-seat tier. Propose +40 seat true-up.' }
+];
+let currentFilter = 'all';
+function selectAccount(a, tr) {
+  document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('selected'));
+  if (tr) tr.classList.add('selected');
+  document.getElementById('ins-name').textContent = a.name;
+  document.getElementById('ins-fields').innerHTML =
+    `<div class="v-ins-row"><span>ARR</span><strong>${a.arr}</strong></div>` +
+    `<div class="v-ins-row"><span>Seat usage</span><strong>${a.usage}</strong></div>` +
+    `<div class="v-ins-row"><span>Renewal date</span><strong>${a.renewal}</strong></div>` +
+    `<div class="v-ins-row"><span>CS owner</span><strong>${a.owner}</strong></div>`;
+  document.getElementById('ins-play').textContent = a.play;
+}
+function render() {
+  const list = currentFilter === 'all' ? ACCOUNTS : ACCOUNTS.filter(a => a.status === currentFilter);
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = '';
+  list.forEach((a, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${a.name}</td><td class="v-num">${a.arr}</td><td class="v-num">${a.usage}</td><td>${a.renewal}</td><td><span class="v-pill p-${a.status}">${a.label}</span></td>`;
+    tr.onclick = () => selectAccount(a, tr);
+    tbody.appendChild(tr);
+    if (i === 0) selectAccount(a, tr);
+  });
+}
+function filterStatus(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.v-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+render();
+</script>
+</body>
+</html>

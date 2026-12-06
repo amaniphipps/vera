@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "id": "vera:principles",
+  "summary": "Core design principles adapted from meta/astryx for Vera's multi-format, human+agent content system.",
+  "astryxLineage": [
+    { "astryxIdea": "One system for humans & AI (CLI + dense docs + AGENTS.md)", "veraImplementation": "Single CLI (`vera-ds`) with `--dense`, `--detail compact|full`, `--json`, intent router (`vera-ds build`), and generated drift-checked agent blocks." },
+    { "astryxIdea": "Template-first workflow (start from template, never scratch)", "veraImplementation": "`vera-ds build \"<idea>\"` routes every ask to one of 14 canonical formats and scaffolds from `templates/`." },
+    { "astryxIdea": "Semantic token architecture (`INV1-INV14`)", "veraImplementation": "One canonical `tokens/vera.tokens.json` with property-first color grammar (`INV10`), 3-surface status contrast (`INV11`), `rem` + density scaling (`INV9`), and domain layers (`INV5`) projecting to CSS, DESIGN.md, DTCG, Tailwind, Office, and Excalidraw." },
+    { "astryxIdea": "Customize without wrapping (`packages/themes`)", "veraImplementation": "3 built-in WCAG-verified themes (`vera`, `neutral`, `stone`) + 1-file `org.example.yaml` override. Swap org tokens once; every report, deck, and doc updates automatically." },
+    { "astryxIdea": "Spatial, shape, elevation & agentic specs (`docs/design/*.md`)", "veraImplementation": "Space precedes containment (divider rows over nested cards), concentric radii without 4px left-stripe collisions, quiet light elevation + dark inset rim, explicit provenance + collapsible validation trails." },
+    { "astryxIdea": "Evidence-first quality rubric (`is-my-code-good`)", "veraImplementation": "`vera-ds check` (deterministic voice + token + HTML + drift linters) + `vera-ds review` 3-state rubric (`good` / `needs work` / `not inspected` — never turns missing evidence into a pass)." }
+  ],
+  "rules": [
+    { "id": "P1", "short": "Start from a format archetype, never from scratch", "detail": "Run `vera-ds build \"<idea>\"` first to lock the surface archetype, voice register, length budget, and starter template before writing a line." },
+    { "id": "P2", "short": "So-what first, evidence paired, provenance stamped", "detail": "Every artifact opens with a declarative conclusion with proportion. Every chart or table pairs with a takeaway citing visible numbers. Every quantitative output carries Source, Window, Snapshot, Confidence, and a collapsible validation trail." },
+    { "id": "P3", "short": "Semantic tokens only, never ad-hoc hex or magic spacing", "detail": "Consume `--color-<property>-<role>`, INV11 status triplets, INV5 data tokens, and `rem` spacing tokens multiplied by `--density-scale`. Never invent colors mid-artifact." },
+    { "id": "P4", "short": "Space precedes containment; rows beat nested cards", "detail": "Use local < group < section spacing before adding borders. Dense data belongs in edge-to-edge KPI strips and Tables, never card-in-card grids." },
+    { "id": "P5", "short": "Concentric geometry and quiet elevation", "detail": "Nest radii concentrically (`18px -> 12px -> 8px -> 6px`). Use integrated borders — never 4px left-border accent stripes colliding with rounded corners. Light-first default; dark surfaces use a 1px translucent top inset rim." },
+    { "id": "P6", "short": "Voice is a first-class design token", "detail": "Apply Vera's 6 registers, Claim Compressor, sentence-case headings, functional emoji grammar, and zero-tolerance Anti-AI Kill List (zero banned buzzwords, zero em-dashes, zero chatbot openers/closers)." },
+    { "id": "P7", "short": "The container is not the content", "detail": "Every deliverable is self-contained, forward-ready as-is, with zero external broken assets, zero watermarks, zero draft labels, and zero leftover placeholder copy." },
+    { "id": "P8", "short": "Earned by verification, never assumed", "detail": "Run `vera-ds check`, recalculate spreadsheets, inspect rendered PDF/DOCX/HTML visuals, and mark unverified aspects `not inspected` rather than pretending they passed." }
+  ],
+  "antiPatterns": [
+    { "pattern": "Centered hero + 3 equal icon cards on an analytical report", "fix": "Use ReportSheet: top provenance bar, declarative thesis, edge-to-edge KPI strip, numbered sections." },
+    { "pattern": "Hardcoded hex colors or raw `#5B71E4` as light-surface body text (4.26:1, fails AA)", "fix": "Use `--color-accent` (`#465BD1`, 5.71:1) or `--color-text-accent` (`#3C50C2`, 6.73:1) from canonical tokens." },
+    { "pattern": "One status hex reused as solid badge, pill text, and pale border", "fix": "Use INV11 surface-specific triplets: `--color-<status>` / `--color-<status>-muted` / `--color-text-<status>` / `--color-border-<status>`." },
+    { "pattern": "4px left-border color stripe on a rounded card", "fix": "Use integrated full border (`1px solid var(--color-border-<status>)`) + muted header/pill cue." },
+    { "pattern": "Wide multi-column markdown table dumped into Slack/Telegram", "fix": "Apply the >6 Numbers Rule: ship a self-contained HTML ReportSheet and summarize 3-4 bullets in chat." },
+    { "pattern": "Topic-label slide titles ('Q4 Pipeline') or >60 words per slide", "fix": "Write a declarative conclusion title and cap body slides at <=45 words." },
+    { "pattern": "Proportional/jittering digits in KPIs or tables", "fix": "Set `font-variant-numeric: tabular-nums` and right-align numeric table columns." },
+    { "pattern": "AI filler ('Great question!', 'delve', 'leverage', '—', 'It's not X, it's Y')", "fix": "Run `vera-ds check <file>` and pass every analytical sentence through the 3-way Claim Compressor." }
+  ]
+}

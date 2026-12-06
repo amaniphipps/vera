@@ -5,7 +5,7 @@ description: "Use when creating any branded deliverable. Apply the org's tokens,
 
 # Brand design
 
-Every deliverable that someone will read, send, or share carries the org's brand. This skill makes the brand repeatable. It teaches how a brand system is organized, and how to apply it to any output from a chat answer to a full document.
+Every deliverable that someone will read, send, or share carries the org's brand. This skill makes the brand repeatable and pairs directly with Vera's canonical Astryx-modeled design system in `design-system/` (and `skills/delivery/vera-design-system/`). Run `node design-system/bin/vera-ds.mjs check <file>` before shipping any artifact.
 
 The example brand used throughout is a neutral placeholder called **Northwind**. Replace it with the org's real brand by filling in `org.example.yaml`.
 

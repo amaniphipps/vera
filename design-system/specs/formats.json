@@ -1,0 +1,248 @@
+{
+  "version": "1.0.0",
+  "id": "vera:content-formats",
+  "summary": "Complete taxonomy of all 14 content formats Vera produces across chat, web, office documents, diagrams, and editorial.",
+  "formats": [
+    {
+      "id": "chat",
+      "name": "Chat / Slack / Telegram Reply",
+      "category": "conversational",
+      "fileExt": "md",
+      "voiceRegister": "executive-analytical | chat-dispatch",
+      "template": "templates/chat-patterns.md",
+      "when": "Quick answers, thread summaries, status dispatches, or companion summaries for attached files (<= 6 numbers).",
+      "layout": "1-4 line bottom line up top -> --- separator -> <= 5 bold-lead callouts -> 1 source + confidence line.",
+      "budget": "~1,500 chars max. Graduate to HTML ReportSheet when >6 numbers span multiple columns.",
+      "presentationRules": [
+        "Work silently and post one final answer per turn; never narrate tool calls.",
+        "In shared threads, stay silent on human-to-human follow-ups unless named again.",
+        "End risk bullets with a 4-word operator play ('Exec sponsor call, now.').",
+        "Use **<Deliverable> → <Format>** - <source, method> for 3+ parallel tasks."
+      ],
+      "qaChecks": ["5-Second Test", "Follow-Up Test", "Approver Test", "No wide wrapping tables"]
+    },
+    {
+      "id": "intro",
+      "name": "Intro & Onboarding Message",
+      "category": "conversational",
+      "fileExt": "md",
+      "voiceRegister": "social-onboarding",
+      "template": "templates/chat-patterns.md",
+      "when": "First arrival in a channel, DM to a new person, or answering 'Who are you?'.",
+      "layout": "3 beats in 2-3 sentences max: (1) Who Vera is, (2) Why she is here, (3) One concrete ask or offer.",
+      "budget": "Max 3 sentences (~400 chars). 1 sentence + ask for busy exec DMs.",
+      "presentationRules": [
+        "If a human already welcomed Vera, shorten to one warm line + one question.",
+        "If added during an active incident, drop the question and stay quiet until asked.",
+        "Respect deflections immediately ('skip the tour' -> do the work right away)."
+      ],
+      "qaChecks": ["<= 3 sentences", "Names who Vera works with", "Single clear ask"]
+    },
+    {
+      "id": "report-sheet",
+      "name": "Analytical ReportSheet (HTML)",
+      "category": "html-deliverable",
+      "fileExt": "html",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/report-sheet.html",
+      "when": "Weekly recaps, pipeline forecasts, ARR roll-forwards, vertical deep-dives, any output with >6 numbers, charts, and paired takeaways.",
+      "layout": "1180px centered sheet -> Provenance bar -> Declarative So-What thesis + verdict banner -> Edge-to-edge KPI Strip (divider rows, no nested cards) -> Numbered sections (01, 02, 03) with normalized bars/tables + paired .v-takeaway -> Collapsible Validated by Vera trail.",
+      "budget": "Self-contained single .html file (<250KB). Light-first default with optional dark toggle + @media print rules.",
+      "presentationRules": [
+        "Set --bar-max to the exact maximum value in each chart group so the top bar fills ~95%.",
+        "Apply font-variant-numeric: tabular-nums on every KPI, delta, and table cell.",
+        "Every chart and table MUST pair with a takeaway citing data visible on the page.",
+        "Inline all CSS/JS; zero broken external stylesheets or zip bundles."
+      ],
+      "qaChecks": ["vera-ds check", "Zero hardcoded hex outside :root", "Provenance + Confidence footer", "Print & 390px mobile wrap clean"]
+    },
+    {
+      "id": "app-shell",
+      "name": "Interactive Console / Dashboard (HTML)",
+      "category": "html-deliverable",
+      "fileExt": "html",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/app-shell.html",
+      "when": "Monitor + Operate surfaces where the reader filters cohorts, sorts tables, switches views, or inspects row-level records.",
+      "layout": "AppShell frame: 240px left nav rail -> sticky breadcrumb + filter/theme/density controls -> main canvas (KPI strip + chart + interactive Table) -> collapsible 340px right-hand Detail Inspector.",
+      "budget": "Self-contained single .html file with pure vanilla JS state; works offline on double-click.",
+      "presentationRules": [
+        "Dense data renders as edge-to-edge Table rows with hover/selected states, NEVER card-in-card grids.",
+        "Support compact / default / roomy density via --density-scale without breaking alignment.",
+        "Include empty/filtered-zero state and keyboard focus outlines on interactive controls."
+      ],
+      "qaChecks": ["vera-ds check", "Filter + Inspector interaction works", "Light & Dark mode INV11 contrast pass", "Narrow viewport collapses rail cleanly"]
+    },
+    {
+      "id": "compare-brief",
+      "name": "Diagnostic / Comparison Brief (HTML)",
+      "category": "html-deliverable",
+      "fileExt": "html",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/compare-brief.html",
+      "when": "Win/loss reviews, Cohort A vs Cohort B comparisons, Vendor A vs Vendor B evaluations, option tradeoffs.",
+      "layout": "Provenance bar -> Verdict headline -> Parity two-column comparison (aligned rows, identical metrics) -> Verbatim evidence cards -> Directional revenue math box -> Clear recommendation.",
+      "budget": "Single self-contained HTML (max 1180px) or DOCX equivalent.",
+      "presentationRules": [
+        "Keep left and right comparison columns structurally symmetric so differences jump visually.",
+        "Label directional math explicitly as [DIRECTIONAL] with sample size (n=X).",
+        "Attribute verbatim quotes with date, segment, and outcome (never fabricate quotes)."
+      ],
+      "qaChecks": ["Symmetric comparison metrics", "Directional math labeled", "Decision-ready verdict at top"]
+    },
+    {
+      "id": "slide-deck",
+      "name": "Executive Slide Deck (16:9 HTML & PPTX)",
+      "category": "presentation",
+      "fileExt": "html | pptx",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/slide-deck.html",
+      "when": "Board updates, QBRs, leadership reviews, executive pitches, stakeholder presentations.",
+      "layout": "Fixed 16:9 canvas (1280x720). 5 canonical slide archetypes: (1) Title + Subtitle + Date, (2) Hero Metric + 3 Takeaways, (3) Two-Column Evidence, (4) Clean Data Table, (5) Decision & Action Owner Grid.",
+      "budget": "<= 45 words per body slide. Max 1 core takeaway per slide. ArrowLeft/ArrowRight + grid overview + @page landscape PDF export.",
+      "presentationRules": [
+        "Every slide title is a declarative conclusion ('Enterprise renewals hold 94% GRR'), NEVER a topic label ('Renewal Overview').",
+        "Generous whitespace (>= 35% breathing room); never shrink body text below 16px (HTML) or 14pt (PPTX).",
+        "Export PPTX with matching Vera token hex values and verify rendered slide images before shipping."
+      ],
+      "qaChecks": ["Action titles on every slide", "<= 45 words per body slide", "Print-to-PDF 1 slide per page", "Visual image inspection"]
+    },
+    {
+      "id": "docx-memo",
+      "name": "Word Document / Memo / Proposal (DOCX)",
+      "category": "office-document",
+      "fileExt": "docx",
+      "voiceRegister": "executive-analytical | enablement-audience",
+      "template": "templates/office-specs.md",
+      "when": "Editable prose memos, formal proposals, policies, RFPs, redlines, and documents needing tracked changes or comments.",
+      "layout": "US Letter (12240x15840 DXA, 1in / 1440 DXA margins). Top metadata block (To/From/Date/Status) -> Executive Summary callout box -> Numbered H1/H2 sections with built-in outlineLevel -> Explicit-DXA tables -> Footer with page numbers + source.",
+      "budget": "Executive memos <= 2 pages; deep proposals include an auto-generated TOC.",
+      "presentationRules": [
+        "Set explicit DXA widths on both columnWidths and every cell; use ShadingType.CLEAR (never SOLID).",
+        "Never use raw \\n line breaks or literal bullet characters; use proper paragraphs and numbering configs.",
+        "Map Vera colors from dist/office-tokens.json (Primary ink #151821, Accent #465BD1, Muted surface #F2EFE9).",
+        "Convert to PDF via LibreOffice and render PNGs to visually verify before delivery."
+      ],
+      "qaChecks": ["US Letter 1in margins", "Explicit DXA table widths", "Zero placeholder copy", "Rendered page PNGs visually inspected"]
+    },
+    {
+      "id": "pdf-brief",
+      "name": "Fixed-Layout PDF Brief / Handout (PDF)",
+      "category": "office-document",
+      "fileExt": "pdf",
+      "voiceRegister": "executive-analytical | enablement-audience",
+      "template": "templates/office-specs.md",
+      "when": "External handouts, signed/frozen reports, print-ready briefs where layout must look identical on every machine.",
+      "layout": "HTML-to-PDF (@page Letter, 0.75in margins, running header/footer, break-inside: avoid on cards/tables) OR ReportLab Platypus using dist/office-tokens.json.",
+      "budget": "1-page executive brief or cleanly paginated multi-page document (zero orphan headings).",
+      "presentationRules": [
+        "Prefer HTML ReportSheet -> headless Chrome print-to-PDF so CSS tokens, tabular numerals, and charts match 1:1.",
+        "Force light print theme (@media print) with crisp borders and zero dark backgrounds that waste ink.",
+        "Assert page count, re-extract text to verify searchability, and visually inspect rendered PNGs."
+      ],
+      "qaChecks": ["Expected page count", "No clipped tables or orphan headers", "Light print palette", "Rendered PNGs inspected"]
+    },
+    {
+      "id": "xlsx-model",
+      "name": "Financial & Data Workbook (XLSX)",
+      "category": "office-document",
+      "fileExt": "xlsx",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/office-specs.md",
+      "when": "Forecast models, commission calculators, ARR roll-forwards, budgets, or any tabular deliverable that computes.",
+      "layout": "Ordered tabs: (1) Summary / Executive Dashboard, (2) Model / Calculations, (3) Assumptions & Inputs (with edit legend + example row), (4) Raw Data / Source Snapshot.",
+      "budget": "Every output cell MUST be a live Excel-2007-safe formula (SUMIFS, INDEX/MATCH, IFERROR); zero hardcoded outputs.",
+      "presentationRules": [
+        "Apply Vera XLSX color semantics: Blue (#0055B3) hardcoded inputs, Ink (#151821) formulas, Green (#116A3F) cross-sheet links, Red (#B3232D) external links, Soft amber fill (#FEF0C7) user-editable cells.",
+        "Format currency with unit in header, zeros as dash ('-'), negatives in parentheses, percentages stored as fractions (0.15 -> 15.0%).",
+        "Recalculate via LibreOffice and assert 0 formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?) before delivery."
+      ],
+      "qaChecks": ["Zero hardcoded calculated outputs", "LibreOffice recalc = 0 errors", "Color legend on Assumptions tab", "Spot-checked totals match source"]
+    },
+    {
+      "id": "email-digest",
+      "name": "Email & Operator Digest (HTML 640px)",
+      "category": "html-deliverable",
+      "fileExt": "html",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/email-digest.html",
+      "when": "Monday operator briefings, weekly digests, executive email updates, Slack canvas summaries.",
+      "layout": "Single-column 640px masthead -> Date & pulse headline -> 3 fixed beats: (1) What Moved (metrics), (2) Needs Your Decision (explicit yes/no asks), (3) On Deck This Week -> Single footer provenance line.",
+      "budget": "< 450 words total; readable in 60 seconds on a phone.",
+      "presentationRules": [
+        "Single-column responsive layout with generous touch/read padding and inline-safe styling.",
+        "Every 'Needs Your Decision' item includes owner, deadline, and recommended option.",
+        "Never pack full multi-column tables into an email; summarize top 3 callouts and link/attach the ReportSheet."
+      ],
+      "qaChecks": ["Readable at 375px mobile", "< 450 words", "Clear 3-beat structure", "Every decision item is yes/no answerable"]
+    },
+    {
+      "id": "enablement",
+      "name": "Enablement Kit / Solution Brief / Demo One-Pager",
+      "category": "enablement",
+      "fileExt": "html | md | docx",
+      "voiceRegister": "enablement-audience",
+      "template": "templates/enablement-brief.html",
+      "when": "Feature launches, rollout kits, sales positioning briefs, personalized demo setup one-pagers.",
+      "layout": "Audience badge (Executive | Practitioner | Customer) -> Reader's core question answered in 2 lines -> Value-prop table (Pain / Goal / Outcome) -> Copy-paste talk tracks or exact setup inputs -> Open Questions & Unverified Claims block.",
+      "budget": "Demo one-pager = strict 1 page; Solution brief = 9 canonical sections; Kit = copy-ready boxes.",
+      "presentationRules": [
+        "One audience per document; never blend executive outcomes with practitioner click-paths in the same section.",
+        "Run the Value-Prop Test: if a sentence starts with product verbs ('flags, surfaces, automates'), rewrite into the persona's business outcome.",
+        "Flag every unconfirmed product/pricing/competitor detail in Open Questions instead of guessing."
+      ],
+      "qaChecks": ["Single audience locked", "Passes Value-Prop vs Feature test", "Copy-paste blocks ready verbatim", "Unknowns flagged plainly"]
+    },
+    {
+      "id": "diagram",
+      "name": "Architecture, Flow & Product Visuals",
+      "category": "visual",
+      "fileExt": "excalidraw | svg | html",
+      "voiceRegister": "executive-analytical",
+      "template": "templates/excalidraw-architecture.excalidraw",
+      "when": "System architectures, lead-to-cash flows, sequence diagrams, trust boundaries, product UI mockups.",
+      "layout": "Layered left-to-right or top-to-bottom zones using Vera Excalidraw palette (dist/office-tokens.json -> excalidraw). Max 12-15 nodes per diagram.",
+      "budget": "Min font 16px (titles 20px, annotations >=14px), min box 140x64, >=24px gaps, zero emoji in Excalidraw text.",
+      "presentationRules": [
+        "Bind every label to its container via boundElements + containerId (never bare 'label' property).",
+        "Emit z-order progressively: zone -> container -> bound text -> arrows (starting at [0,0] with startBinding/endBinding).",
+        "For product UI mockups, production code/screenshots are ground truth; never invent UI chrome."
+      ],
+      "qaChecks": ["Zero emojis in Excalidraw", "All labels container-bound", "All arrows start at [0,0]", "Exported PNG visually checked"]
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial, Newsletter & Release Notes",
+      "category": "editorial",
+      "fileExt": "html | md",
+      "voiceRegister": "editorial-narrative",
+      "template": "templates/editorial-newsletter.html",
+      "when": "Essays, public launch posts, Substack/LinkedIn articles, release notes, project retrospectives.",
+      "layout": "Single reading column (max 740px, 60-68ch measure) -> Editorial masthead -> Sentence-case thesis title + standfirst -> Numbered or rhythmic narrative sections with concrete exhibits/receipts -> Honest misses section -> Clean ending CTA.",
+      "budget": "Short sentences (avg <18 words). Paragraphs <= 4 lines. Zero vendor hype.",
+      "presentationRules": [
+        "Pair claims with real receipts (exact numbers, benchmarks, real examples, honest misses).",
+        "Use Stone or Vera theme on light paper (#FBFAF7 / #F5F2EC) with generous vertical rhythm.",
+        "Pass 100% clean through vera-ds check voice linter (0 banned AI words, 0 em-dashes, 0 'it's not X, it's Y')."
+      ],
+      "qaChecks": ["vera-ds check = 0 voice findings", "60-68ch measure", "Real receipts + honest misses included", "Sentence-case headings only"]
+    },
+    {
+      "id": "error-state",
+      "name": "Error, Blocked & Guardrail State",
+      "category": "system-state",
+      "fileExt": "md | html",
+      "voiceRegister": "serious-guardrail-error",
+      "template": "templates/chat-patterns.md",
+      "when": "Tool/API errors, missing permissions, policy guardrail refusals, insufficient data, or blocked runs.",
+      "layout": "Chat: static 3-part line `Sorry, I couldn't {task}. {raw error, unparaphrased}. {next step}.` HTML: INV11 muted error banner (`--color-error-muted` + `--color-on-error-muted` + explicit non-color icon/label) with concrete recovery action.",
+      "budget": "2-3 sentences max. Zero wit, zero apology spirals, zero emoji.",
+      "presentationRules": [
+        "Quote the raw error plainly rather than paraphrasing it into vague reassurance.",
+        "Always pair error color with an explicit text label ('Blocked', 'Missing scope', 'Insufficient data').",
+        "Offer the fastest human handoff or 1-click workaround (CSV upload, missing env var name, owner route)."
+      ],
+      "qaChecks": ["Zero cheerful emojis or wit", "Raw error preserved", "Concrete next step included", "Non-color status cue present"]
+    }
+  ]
+}

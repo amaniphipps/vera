@@ -174,8 +174,13 @@ mkdir -p "$HERMES_HOME/skills"
 for bucket in onboarding capability-acquisition analysis delivery engineering self-maintenance templates community; do
   copy_dir "$REPO_ROOT/skills/$bucket" "$HERMES_HOME/skills/$bucket"
 done
-copy_dir "$REPO_ROOT/personas"  "$HERMES_HOME/personas"
-copy_dir "$REPO_ROOT/knowledge" "$HERMES_HOME/knowledge"
+copy_dir "$REPO_ROOT/personas"      "$HERMES_HOME/personas"
+copy_dir "$REPO_ROOT/knowledge"     "$HERMES_HOME/knowledge"
+if [ -d "$REPO_ROOT/design-system" ]; then
+  copy_dir "$REPO_ROOT/design-system" "$HERMES_HOME/design-system"
+  mkdir -p "$HERMES_HOME/bin"
+  ln -sf "$HERMES_HOME/design-system/bin/vera-ds.mjs" "$HERMES_HOME/bin/vera-ds"
+fi
 mkdir -p "$HERMES_HOME/policy"
 if [ ! -f "$HERMES_HOME/policy/guardrails.yaml" ]; then
   cp "$REPO_ROOT/policy/guardrails.example.yaml" "$HERMES_HOME/policy/guardrails.yaml"

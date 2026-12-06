@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="vera" data-theme="light" data-format="slide-deck">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q4 executive operating deck - Northwind</title>
+<style>
+  :root {
+    color-scheme: light;
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Figtree', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --color-background-body: #ECEAE4;
+    --color-background-surface: #FBFAF7;
+    --color-background-card: #FFFFFF;
+    --color-text-primary: #151821;
+    --color-text-secondary: #434B5B;
+    --color-text-supporting: #5B6476;
+    --color-accent: #465BD1;
+    --color-accent-muted: #EBEEFD;
+    --color-on-accent-muted: #2B3C9E;
+    --color-border: #DFDCD4;
+    --radius-container: 0.75rem;
+    --radius-page: 1.125rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-body); padding: 1.5rem; display: grid; gap: 1.5rem; justify-items: center; }
+  .v-deck-bar { width: min(1120px, 100%); display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--color-text-secondary); }
+  .v-slide {
+    width: min(1120px, 100%);
+    aspect-ratio: 16 / 9;
+    background: var(--color-background-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-page);
+    padding: 3.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .v-eyebrow { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-accent); }
+  .v-slide h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.75rem); line-height: 1.15; letter-spacing: -0.025em; max-width: 24ch; }
+  .v-slide h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .v-hero-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
+  .v-big-num { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.75rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-accent); }
+  .v-points { list-style: none; display: grid; gap: 1rem; font-size: 1.0625rem; color: var(--color-text-secondary); }
+  .v-points li { padding-top: 0.75rem; border-top: 1px solid var(--color-border); }
+  .v-points strong { color: var(--color-text-primary); }
+  .v-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; background: var(--color-background-card); border: 1px solid var(--color-border); border-radius: var(--radius-container); overflow: hidden; }
+  th, td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--color-border); text-align: left; }
+  th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-supporting); }
+  .v-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .v-slide-foot { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-text-supporting); border-top: 1px solid var(--color-border); padding-top: 0.75rem; }
+  @page { size: landscape; margin: 0; }
+  @media print {
+    body { background: #FFFFFF !important; padding: 0; gap: 0; }
+    .v-deck-bar { display: none; }
+    .v-slide { width: 100vw; height: 100vh; border: none; border-radius: 0; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="v-deck-bar">
+  <strong>Vera 16:9 slide deck · 3 canonical slides</strong>
+  <span>Use Print -> Save as PDF for 1-slide-per-page landscape export</span>
+</div>
+
+<section class="v-slide">
+  <span class="v-eyebrow">Q4 Operating Review · Northwind</span>
+  <div>
+    <h1>Net retention held 108% while enterprise pipeline slowed in Stage 4.</h1>
+    <p style="margin-top: 1rem; font-size: 1.125rem; color: var(--color-text-secondary);">Prepared 2026-12-05 · Source: Northwind CRM &amp; Billing · Validated by Vera</p>
+  </div>
+  <div class="v-slide-foot"><span>Northwind RevOps</span><span>01 / 03</span></div>
+</section>
+
+<section class="v-slide">
+  <span class="v-eyebrow">01 · Headline metric</span>
+  <h2>Expansion added $210K weighted ARR, offsetting half of Stage 4 slippage.</h2>
+  <div class="v-hero-grid">
+    <div>
+      <div class="v-big-num">108%</div>
+      <p style="margin-top: 0.5rem; color: var(--color-text-secondary);">Trailing 12-month net dollar retention across 142 paid accounts.</p>
+    </div>
+    <ul class="v-points">
+      <li><strong>Gross retention steady at 94%:</strong> Only 2 logos churned in H2 ($42K total).</li>
+      <li><strong>Seat true-ups drove 68% of expansion:</strong> 6 accounts crossed 100% license utilization.</li>
+      <li><strong>Focus shifts to new-logo velocity:</strong> Closing 4 stalled Stage 4 deals unlocks Q4 target.</li>
+    </ul>
+  </div>
+  <div class="v-slide-foot"><span>Source: Billing ledger + CRM snapshot 2026-12-05</span><span>02 / 03</span></div>
+</section>
+
+<section class="v-slide">
+  <span class="v-eyebrow">02 · Decisions &amp; owners</span>
+  <h2>Three owner-assigned actions close the $190K Q4 gap before Dec 18.</h2>
+  <div class="v-table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Owner</th><th>Deadline</th><th class="v-num">Target impact</th></tr></thead>
+      <tbody>
+        <tr><td>Exec sponsor calls on Northstar + Meridian</td><td>VP Sales</td><td>Dec 10</td><td class="v-num">$310K unweighted</td></tr>
+        <tr><td>Gate Stage 3 entry on completed security pack</td><td>RevOps</td><td>Dec 12</td><td class="v-num">+18% Stage 3-4 conv.</td></tr>
+        <tr><td>Send 6 expansion true-up quotes before holiday freeze</td><td>CS Lead</td><td>Dec 15</td><td class="v-num">$210K weighted</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="v-slide-foot"><span>Decision ask: Approve Stage 3 gate + exec outreach list today</span><span>03 / 03</span></div>
+</section>
+</body>
+</html>
